@@ -28,6 +28,8 @@ public class GameUI : MonoBehaviour
 
     private void Start()
     {
+        UiTheme.Apply(transform);
+
         panelLogin.SetActive(true);
         panelGame.SetActive(false);
 
@@ -99,7 +101,7 @@ public class GameUI : MonoBehaviour
             }
 
             var account = JsonUtility.FromJson<AccountDto>(result.Text);
-            textWelcome.text = $"Xin chào {account.username} · Số dư: {account.balance} Xu";
+            textWelcome.text = $"Xin chào <b>{account.username}</b>   ·   Số dư <color=#F0B429>{account.balance} Xu</color>";
         });
     }
 
@@ -178,7 +180,7 @@ public class GameUI : MonoBehaviour
             characters.Add(created);
             inputCharacterName.text = string.Empty;
             RefreshCharacterDropdown(characters.Count - 1);
-            textGameStatus.text = $"Đã tạo {created.name} ({created.className})";
+            textGameStatus.text = $"Đã tạo <b>{created.name}</b> · {created.className}";
         });
     }
 
@@ -247,7 +249,7 @@ public class GameUI : MonoBehaviour
 
         if (characters.Count == 0)
         {
-            textStats.text = "Chưa có nhân vật – hãy tạo ở khung bên trái";
+            textStats.text = "<color=#8B98AE>Chưa có nhân vật. Tạo ở khung bên trái.</color>";
             buttonLevelUp.interactable = false;
             return;
         }
@@ -266,13 +268,17 @@ public class GameUI : MonoBehaviour
     {
         if (index < 0 || index >= characters.Count)
         {
-            textStats.text = "Chưa có nhân vật – hãy tạo ở khung bên trái";
+            textStats.text = "<color=#8B98AE>Chưa có nhân vật. Tạo ở khung bên trái.</color>";
             buttonLevelUp.interactable = false;
             return;
         }
 
         var character = characters[index];
-        textStats.text = $"Cấp: {character.level} / HP: {character.hp} · Công: {character.attack} · Thủ: {character.defense}";
+        textStats.text =
+            $"<size=22><color=#8B98AE>CẤP</color></size>  <size=42><b>{character.level}</b></size>\n" +
+            $"<size=22><color=#8B98AE>HP</color></size>  <b>{character.hp}</b>" +
+            $"    <size=22><color=#8B98AE>CÔNG</color></size>  <b>{character.attack}</b>" +
+            $"    <size=22><color=#8B98AE>THỦ</color></size>  <b>{character.defense}</b>";
         buttonLevelUp.interactable = character.level < 100;
     }
 
